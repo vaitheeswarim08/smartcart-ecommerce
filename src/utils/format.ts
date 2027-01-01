@@ -45,3 +45,13 @@ export function getApiErrorMessage(err: unknown, fallback = 'Something went wron
   if (err instanceof Error && err.message) return err.message;
   return fallback;
 }
+
+export function resolveAssetUrl(url: string): string {
+  if (!url) return '';
+  if (url.startsWith('/src/assets/') || url.startsWith('/assets/')) {
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    return `${base}${url}`;
+  }
+  return url;
+}
+

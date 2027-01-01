@@ -15,7 +15,8 @@ export function DemoNotice() {
           <strong className="font-semibold text-[#111317]">Demo Mode</strong>
           <span aria-hidden="true"> · </span>
           <span>
-            Exploring temporary in-memory sample data. Connect MongoDB Atlas (MONGODB_URI) for persistent cloud storage.
+            {meta.detail ||
+              'Exploring temporary in-memory sample data. Connect MongoDB Atlas (MONGODB_URI) for persistent cloud storage.'}
           </span>
         </p>
         <button

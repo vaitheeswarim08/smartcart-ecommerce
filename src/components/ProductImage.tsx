@@ -1,5 +1,6 @@
 import { Package } from 'lucide-react';
 import { useState } from 'react';
+import { resolveAssetUrl } from '../utils/format';
 
 interface ProductImageProps {
   src: string;
@@ -17,14 +18,15 @@ export function ProductImage({
   categoryLabel,
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = resolveAssetUrl(src);
 
   return (
     <div
       className={`relative overflow-hidden bg-[#ecece8] ${aspectClass} ${className}`}
     >
-      {!failed && src ? (
+      {!failed && resolvedSrc ? (
         <img
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           referrerPolicy="no-referrer"
           onError={() => setFailed(true)}

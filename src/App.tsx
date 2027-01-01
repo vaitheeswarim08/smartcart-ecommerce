@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppMetaProvider } from './context/AppMetaContext';
 import { AuthProvider } from './context/AuthContext';
@@ -17,7 +17,7 @@ import { WishlistPage } from './pages/WishlistPage';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ToastProvider>
         <AppMetaProvider>
           <AuthProvider>
@@ -55,6 +55,6 @@ export default function App() {
           </AuthProvider>
         </AppMetaProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

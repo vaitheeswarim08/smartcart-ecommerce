@@ -118,6 +118,7 @@ npm run start
 
 ## Deployment Checklist
 
+- **GitHub Pages (Static Frontend Demo)**: Push to `main` to trigger `.github/workflows/deploy.yml`, which builds `dist/` with `base: '/smartcart-ecommerce/'` and deploys it to GitHub Pages (set **Settings → Pages → Source** to **GitHub Actions**). GitHub Pages serves only static frontend assets in **Demo Mode** (browse, search, filter, sort, details, and comparison work client-side; Express API & MongoDB are not hosted on GitHub Pages).
 - **MongoDB Atlas**: Create a free M0 cluster, add a database user, allow network access, and paste the connection string into `MONGODB_URI`.
 - **Render / Cloud Run**: Set `PORT`, `MONGODB_URI`, `JWT_SECRET`, and `CORS_ORIGIN`, run build command `npm run build` and start command `npm run start`.
 - **Frontend-only host (Vercel)**: If splitting frontend & backend later, set Vite `base` / proxy `/api` to your deployed backend URL and configure `CORS_ORIGIN` on the Express server.
