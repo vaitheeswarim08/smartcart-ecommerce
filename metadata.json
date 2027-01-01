@@ -1,0 +1,6 @@
+{
+  "name": "SmartCart",
+  "description": "Smart product discovery and side-by-side comparison platform for smartphones, laptops, electronics, accessories, home appliances, and fashion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
